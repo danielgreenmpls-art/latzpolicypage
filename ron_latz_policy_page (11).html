@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ron Latz - Minnesota State Senate District 46 - Proven Results</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f5f5f5;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            padding: 60px 40px;
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 60px;
+            border-bottom: 3px solid #0052cc;
+            padding-bottom: 40px;
+        }
+        
+        .candidate-name {
+            font-size: 48px;
+            font-weight: 700;
+            color: #0052cc;
+            margin-bottom: 10px;
+        }
+        
+        .tagline {
+            font-size: 24px;
+            color: #666;
+            font-weight: 500;
+            margin-bottom: 25px;
+        }
+        
+        .opening-message {
+            background: linear-gradient(135deg, #0052cc 0%, #003d99 100%);
+            color: white;
+            padding: 40px;
+            border-radius: 8px;
+            margin-bottom: 60px;
+            font-size: 18px;
+            line-height: 1.8;
+        }
+        
+        .opening-message p {
+            margin-bottom: 15px;
+        }
+        
+        .pillars-section {
+            margin-bottom: 60px;
+        }
+        
+        .section-title {
+            font-size: 32px;
+            font-weight: 700;
+            color: #0052cc;
+            margin-bottom: 40px;
+            text-align: center;
+        }
+        
+        .pillars-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+        
+        .pillar {
+            background: white;
+            border: 3px solid #0052cc;
+            border-radius: 8px;
+            padding: 30px;
+            text-align: center;
+        }
+        
+        .pillar-title {
+            font-size: 28px;
+            font-weight: 700;
+            color: #0052cc;
+            margin-bottom: 15px;
+        }
+        
+        .pillar-description {
+            font-size: 16px;
+            color: #555;
+            line-height: 1.6;
+        }
+        
+        .policies-section {
+            margin-bottom: 40px;
+        }
+        
+        .policies-intro {
+            text-align: center;
+            font-size: 18px;
+            color: #666;
+            margin-bottom: 40px;
+            font-style: italic;
+        }
+        
+        .policy-item {
+            margin-bottom: 20px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            overflow: hidden;
+        }
+        
+        .policy-header {
+            background-color: #f8f9fa;
+            padding: 20px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            user-select: none;
+            -webkit-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+            transition: background-color 0.3s ease;
+            -webkit-tap-highlight-color: transparent;
+            min-height: 60px;
+            -webkit-touch-callout: none;
+            position: relative;
+        }
+        
+        .policy-header:hover {
+            background-color: #e9ecef;
+        }
+        
+        .policy-title {
+            font-size: 20px;
+            font-weight: 600;
+            color: #0052cc;
+        }
+        
+        .toggle-icon {
+            font-size: 24px;
+            color: #0052cc;
+            transition: transform 0.3s ease;
+        }
+        
+        .policy-item.active .toggle-icon {
+            transform: rotate(180deg);
+        }
+        
+        .policy-content {
+            display: none;
+            padding: 30px;
+            background: #fafafa;
+            border-top: 1px solid #ddd;
+        }
+        
+        .policy-item.active .policy-content {
+            display: block;
+        }
+        
+        .accomplishment {
+            margin-bottom: 25px;
+        }
+        
+        .accomplishment-title {
+            font-size: 16px;
+            font-weight: 700;
+            color: #0052cc;
+            margin-bottom: 8px;
+        }
+        
+        .accomplishment-text {
+            font-size: 15px;
+            color: #555;
+            line-height: 1.7;
+            margin-bottom: 8px;
+        }
+        
+        .pillar-tag {
+            display: inline-block;
+            font-size: 12px;
+            font-weight: 600;
+            padding: 4px 12px;
+            border-radius: 20px;
+            margin-top: 8px;
+        }
+        
+        .pillar-tag.affordability {
+            background-color: #e3f2fd;
+            color: #0052cc;
+        }
+        
+        .pillar-tag.safety {
+            background-color: #fff3e0;
+            color: #e65100;
+        }
+        
+        .pillar-tag.justice {
+            background-color: #f3e5f5;
+            color: #6a1b9a;
+        }
+        
+        .cta-section {
+            text-align: center;
+            margin-top: 60px;
+            padding: 40px;
+            background: #0052cc;
+            color: white;
+            border-radius: 8px;
+        }
+        
+        .cta-text {
+            font-size: 20px;
+            margin-bottom: 20px;
+        }
+        
+        .cta-buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        
+        .cta-button {
+            padding: 15px 30px;
+            font-size: 16px;
+            font-weight: 600;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .cta-button.primary {
+            background: white;
+            color: #0052cc;
+        }
+        
+        .cta-button.primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+        }
+        
+        .cta-button.secondary {
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+        
+        .cta-button.secondary:hover {
+            background: white;
+            color: #0052cc;
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                padding: 30px 20px;
+            }
+            
+            .candidate-name {
+                font-size: 36px;
+            }
+            
+            .tagline {
+                font-size: 18px;
+            }
+            
+            .section-title {
+                font-size: 24px;
+            }
+            
+            .pillars-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .policy-header {
+                padding: 15px;
+                min-height: 50px;
+            }
+            
+            .policy-title {
+                font-size: 18px;
+            }
+            
+            .toggle-icon {
+                font-size: 20px;
+            }
+            
+            .policy-content {
+                padding: 20px;
+            }
+            
+            .cta-buttons {
+                flex-direction: column;
+            }
+            
+            .cta-button {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <div class="candidate-name">Ron Latz</div>
+            <div class="tagline">Minnesota State Senate District 46</div>
+        </div>
+        
+        <!-- Opening Message -->
+        <div class="opening-message">
+            <p><strong>Ron Latz is a key Minnesota Senate leader fighting for progressive values and real results.</strong> For 20 years as an Assistant Attorney General, St. Louis Park Council Member, and now State Senator, Ron has fought for the people he represents. He doesn't just talk about progressive values; he delivers them into law.</p>
+            
+            <p>He created the extreme risk protection order law, used 401 times to prevent gun violence tragedies. He championed the most significant drug sentencing reform in 30 years, saving $12 million annually while helping people get treatment instead of just prison time. He fought for federal accountability when immigration enforcement agents violated constitutional rights. He championed protections for abuse survivors and fair employment for people with criminal records.</p>
+            
+            <p>This is what progressive leadership looks like: not talking points, but a 20-year record of real results for real people.</p>
+        </div>
+        
+        <!-- Three Pillars Section -->
+        <div class="pillars-section">
+            <div class="section-title">Ron's Three Pillars for Senate District 46</div>
+            
+            <div class="pillars-container">
+                <div class="pillar">
+                    <div class="pillar-title">Affordability</div>
+                    <div class="pillar-description">Working families shouldn't have to choose between paying rent and affording healthcare. Ron fights for policies that put money back in people's pockets and keep housing accessible.</div>
+                </div>
+                
+                <div class="pillar">
+                    <div class="pillar-title">Safety</div>
+                    <div class="pillar-description">Communities thrive when families feel secure. Ron leads on gun violence prevention, supports law enforcement, and keeps dangerous weapons out of the hands of people who would cause harm.</div>
+                </div>
+                
+                <div class="pillar">
+                    <div class="pillar-title">Justice</div>
+                    <div class="pillar-description">Everyone deserves fair treatment under the law. Ron fights for criminal justice reform, protects the vulnerable, champions civil rights, and holds wrongdoers accountable.</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Policies Section -->
+        <div class="policies-section">
+            <div class="section-title">Ron's Proven Legislative Record</div>
+            <div class="policies-intro">Click to expand each policy area to see Ron's specific accomplishments and legislative results</div>
+            
+            <!-- Policy 1: Gun Violence Prevention -->
+            <div class="policy-item">
+                <div class="policy-header">
+                    <div class="policy-title">Gun Violence Prevention</div>
+                    <div class="toggle-icon">▼</div>
+                </div>
+                <div class="policy-content">
+                    <div class="accomplishment">
+                        <div class="accomplishment-title">Extreme Risk Protection Orders - Leading the Fight Against Gun Violence</div>
+                        <div class="accomplishment-text">Ron created Minnesota's extreme risk protection order law-a tool that allows law enforcement and family members to petition a court for temporary removal of firearms from individuals in crisis. Since the law took effect in 2024, it has been used 401 times to prevent suicides, mass shootings, and domestic violence tragedies. Usage continues to double year-over-year, proving this is a tool that works. This is Ron's signature gun violence prevention accomplishment.</div>
+                        <span class="pillar-tag safety">Safety</span>
+                    </div>
+                    
+                    <div class="accomplishment">
+                        <div class="accomplishment-title">Firearm Background Checks - Closing the Private Sales Loophole</div>
+                        <div class="accomplishment-text">Ron championed legislation to expand criminal background checks to private gun sales and gun show transactions. Currently, 60% of guns purchased in Minnesota go through background checks. Ron's work extends this protection to the remaining 40% of transactions. Law enforcement, prosecutors, and public defenders all support this common-sense measure.</div>
+                        <span class="pillar-tag safety">Safety</span>
+                    </div>
+                    
+                    <div class="accomplishment">
+                        <div class="accomplishment-title">Ron's Commitment to Gun Safety</div>
+                        <div class="accomplishment-text">Ron continues fighting to prevent gun violence through evidence-based policies. He works to close the "ghost gun" loophole and supports research into gun violence prevention. Every Minnesotan deserves safe neighborhoods and schools.</div>
+                        <span class="pillar-tag safety">Safety</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Policy 2: ICE Accountability & Federal Immigration Enforcement Oversight -->
+            <div class="policy-item">
+                <div class="policy-header">
+                    <div class="policy-title">ICE Accountability & Federal Immigration Enforcement Oversight</div>
+                    <div class="toggle-icon">▼</div>
+                </div>
+                <div class="policy-content">
+                    <div class="accomplishment">
+                        <div class="accomplishment-title">ICE Accountability and Justice - Protecting Minnesotans from Federal Overreach</div>
+                        <div class="accomplishment-text">Ron championed comprehensive legislation protecting Minnesotans from federal immigration enforcement abuses. The bill passed the Minnesota Senate in May 2026 and was a direct response to Operation Metro Surge, the federal immigration raids that resulted in violence and constitutional violations against Minnesota residents and communities. Ron said the bill "provides critical safeguards and protections for the people of Minnesota, while providing strong accountability measures that will let people get justice for the abuse they endured."</div>
+                        <span class="pillar-tag justice">Justice</span>
+                    </div>
+                    
+                    <div class="accomplishment">
+                        <div class="accomplishment-title">Mask Ban on Federal Immigration Agents - Transparency and Accountability</div>
+                        <div class="accomplishment-text">Ron's legislation bans federal immigration enforcement agents from concealing their identities through masks or other means. This transparency requirement ensures federal agents are identifiable and accountable for their conduct during immigration enforcement operations. The bill includes limited exceptions for religious beliefs and medical needs, but federal agents conducting immigration enforcement cannot hide who they are.</div>
+                        <span class="pillar-tag justice">Justice</span>
+                    </div>
+                    
+                    <div class="accomplishment">
+                        <div class="accomplishment-title">Protected Locations from Immigration Raids</div>
+                        <div class="accomplishment-text">Ron's bill establishes critical safeguards prohibiting federal immigration enforcement agents from making civil immigration arrests in essential locations without a valid judicial warrant. Protected locations include K-12 schools, colleges and universities, healthcare facilities, child care centers, and courthouses. This ensures that fear of immigration enforcement does not prevent people from accessing education, healthcare, justice, and other essential services.</div>
+                        <span class="pillar-tag justice">Justice</span>
+                    </div>
+                    
+                    <div class="accomplishment">
+                        <div class="accomplishment-title">Civil Right to Sue Federal Agents</div>
+                        <div class="accomplishment-text">Ron's legislation establishes a civil right of action allowing Minnesotans to seek monetary damages when federal agents violate their constitutional and civil rights. This accountability measure provides a legal pathway for people to get justice if they experience unlawful arrest, warrantless searches, excessive force, or other federal agent misconduct.</div>
+                        <span class="pillar-tag justice">Justice</span>
+                    </div>
+                    
+                    <div class="accomplishment">
+                        <div class="accomplishment-title">State Oversight of Federal Law Enforcement</div>
+                        <div class="accomplishment-text">Ron's bill requires state authorities to investigate cases involving the killing of Minnesota residents by federal agents operating in the state. This ensures Minnesota maintains oversight and accountability over federal law enforcement activities that result in death. Independent state investigation is critical for determining whether federal agents' conduct was lawful and for providing accountability to families and communities.</div>
+                        <span class="pillar-tag safety">Safety</span>
+                    </div>
+                    
+                    <div class="accomplishment">
+                        <div class="accomplishment-title">Duty to Help Those in Need</div>
+                        <div class="accomplishment-text">Ron's legislation establishes a duty for law enforcement to intervene when they witness other officers using excessive force and to render aid to people who are injured. This applies to all law enforcement, including federal agents operating in Minnesota. It ensures that if a person is shot or injured, people have a legal obligation to provide medical assistance.</div>
+                        <span class="pillar-tag safety">Safety</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Policy 3: Criminal Justice Reform -->
+            <div class="policy-item">
+                <div class="policy-header">
+                    <div class="policy-title">Criminal Justice & Public Safety Reform</div>
+                    <div class="toggle-icon">▼</div>
+                </div>
+                <div class="policy-content">
+                    <div class="accomplishment">
+                        <div class="accomplishment-title">Historic Drug Sentencing Reform - A Bipartisan Success Story</div>
+                        <div class="accomplishment-text">Ron championed the most significant drug sentencing reform in 30 years, working with Republican and Democratic colleagues, county attorneys, public defenders, and law enforcement. This landmark legislation focuses severe prison sentences on kingpin dealers while offering treatment and probation for those struggling with addiction. The result: saves 700+ prison beds annually and $12 million per year while reducing recidivism and strengthening public safety. This shows how smart criminal justice policy works better than tough-on-crime rhetoric alone.</div>
+                        <span class="pillar-tag justice">Justice</span>
+                    </div>
+                    
+                    <div class="accomplishment">
+                        <div class="accomplishment-title">DWI Reforms - Passed Unanimously</div>
+                        <div class="accomplishment-text">Ron championed legislation strengthening protections against repeat offenders. It extends the lookback period for DWI offenses and improves ignition interlock program requirements. Ron introduced this legislation in response to the tragic Park Tavern crash in St. Louis Park, demonstrating his commitment to keeping dangerous drivers off our roads and learning from local tragedies.</div>
+                        <span class="pillar-tag safety">Safety</span>
+                    </div>
+                    
+                    <div class="accomplishment">
+                        <div class="accomplishment-title">Ban the Box Law - Fair Chance Employment</div>
+                        <div class="accomplishment-text">Ron championed legislation removing questions about criminal history from initial job applications, giving formerly incarcerated people a fair chance to demonstrate their qualifications before past convictions are considered. This policy recognizes that people deserve second chances and helps reduce recidivism by enabling employment-one of the strongest predictors of successful reentry.</div>
+                        <span class="pillar-tag justice">Justice</span>
+                    </div>
+                    
+                    <div class="accomplishment">
+                        <div class="accomplishment-title">Ron's Vision for Criminal Justice</div>
+                        <div class="accomplishment-text">Ron will continue fighting for a justice system focused on rehabilitation and redemption, not just punishment. He will advance community re-entry programs that help formerly incarcerated people rebuild their lives. He will strengthen police training and accountability to build trust between law enforcement and communities.</div>
+                        <span class="pillar-tag justice">Justice</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Policy 4: Consumer Protection & Civil Rights -->
+            <div class="policy-item">
+                <div class="policy-header">
+                    <div class="policy-title">Consumer Protection & Civil Rights</div>
+                    <div class="toggle-icon">▼</div>
+                </div>
+                <div class="policy-content">
+                    <div class="accomplishment">
+                        <div class="accomplishment-title">Child Victims Act - Justice for Abuse Survivors</div>
+                        <div class="accomplishment-text">Ron championed the Child Victims Act, which extends the statute of limitations for survivors of childhood sexual abuse to seek justice and hold perpetrators and institutions accountable. This landmark legislation recognizes that survivors deserve the opportunity to come forward and seek justice, regardless of how much time has passed.</div>
+                        <span class="pillar-tag justice">Justice</span>
+                    </div>
+                    
+                    <div class="accomplishment">
+                        <div class="accomplishment-title">Consumer Fraud Protection - Standing Up Against Deceptive Practices</div>
+                        <div class="accomplishment-text">Ron fought to protect consumers from unfair gift card practices, ensuring that people are not deceived by hidden fees or arbitrary expiration dates. Ron believes businesses should compete fairly and consumers should be protected from predatory practices.</div>
+                        <span class="pillar-tag justice">Justice</span>
+                    </div>
+                    
+                    <div class="accomplishment">
+                        <div class="accomplishment-title">Bias Crime Protections - Civil Rights for All Minnesotans</div>
+                        <div class="accomplishment-text">Ron fought to increase penalties for crimes motivated by race, color, ethnicity, religion, sex, gender, sexual orientation, gender identity, national origin, or disability. He championed women's rights and LGBTQ+ protections, believing that all Minnesotans deserve equal protection under the law.</div>
+                        <span class="pillar-tag justice">Justice</span>
+                    </div>
+                    
+                    <div class="accomplishment">
+                        <div class="accomplishment-title">Ron's Vision for Accountability</div>
+                        <div class="accomplishment-text">Ron will continue fighting for strong consumer protections, enforcement of corporate accountability, and protection of civil rights. He believes everyone deserves to be treated with dignity and respect.</div>
+                        <span class="pillar-tag justice">Justice</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Policy 5: Affordable Housing & Transportation -->
+            <div class="policy-item">
+                <div class="policy-header">
+                    <div class="policy-title">Affordable Housing & Transportation</div>
+                    <div class="toggle-icon">▼</div>
+                </div>
+                <div class="policy-content">
+                    <div class="accomplishment">
+                        <div class="accomplishment-title">Southwest Light Rail - Transformational Transit & Affordable Housing</div>
+                        <div class="accomplishment-text">Ron has been a key legislative advocate for Southwest Light Rail, which will connect downtown Minneapolis to Eden Prairie through St. Louis Park and Hopkins. The 15-mile extension is expected to open in 2027 and will carry 34,000 riders per day by 2040. The project includes 8,690+ housing units planned within walking distance of transit stations, with 900+ specifically designated as affordable housing. The project represents $3.1 billion in regional development investment and creates walkable communities with 10+ miles of new sidewalks and 6+ miles of bike facilities.</div>
+                        <span class="pillar-tag affordability">Affordability</span>
+                    </div>
+                    
+                    <div class="accomplishment">
+                        <div class="accomplishment-title">Transportation Safety & Infrastructure - Highway 7 Pedestrian Bridge</div>
+                        <div class="accomplishment-text">Ron helped find alternative funding sources to construct the Highway 7 pedestrian bridge, improving safety and access for District 46 residents. He has consistently advocated for safe roads, reliable transit, and pedestrian and bike-friendly infrastructure that keeps our communities connected.</div>
+                        <span class="pillar-tag safety">Safety</span>
+                    </div>
+                    
+                    <div class="accomplishment">
+                        <div class="accomplishment-title">Affordable Housing Advocacy</div>
+                        <div class="accomplishment-text">Ron serves on the Metropolitan Interfaith Council on Affordable Housing, working with faith leaders and housing advocates to expand access to affordable homes throughout the Twin Cities region.</div>
+                        <span class="pillar-tag affordability">Affordability</span>
+                    </div>
+                    
+                    <div class="accomplishment">
+                        <div class="accomplishment-title">Ron's Housing & Transportation Vision</div>
+                        <div class="accomplishment-text">Ron will continue fighting for transit-oriented development that connects people to opportunity while keeping housing affordable. He will work to protect renter rights, support first-time homebuyers, and ensure that development benefits working families, not just wealthy developers.</div>
+                        <span class="pillar-tag affordability">Affordability</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Policy 6: Economic Opportunity & Fair Wages -->
+            <div class="policy-item">
+                <div class="policy-header">
+                    <div class="policy-title">Economic Opportunity & Fair Wages</div>
+                    <div class="toggle-icon">▼</div>
+                </div>
+                <div class="policy-content">
+                    <div class="accomplishment">
+                        <div class="accomplishment-title">Paid Family and Medical Leave</div>
+                        <div class="accomplishment-text">Ron fought for paid family and medical leave policies that allow workers to take time with their families without losing their paychecks. When workers can afford to take time off to care for newborns, aging parents, or their own health, families are stronger and workers stay connected to the workforce.</div>
+                        <span class="pillar-tag affordability">Affordability</span>
+                    </div>
+                    
+                    <div class="accomplishment">
+                        <div class="accomplishment-title">Raising the Minimum Wage</div>
+                        <div class="accomplishment-text">Ron championed raising Minnesota's minimum wage to $15 per hour. No one working full-time should live in poverty. Workers deserve wages they can live on, and businesses deserve workers who can focus on doing their jobs instead of worrying about making ends meet.</div>
+                        <span class="pillar-tag affordability">Affordability</span>
+                    </div>
+                    
+                    <div class="accomplishment">
+                        <div class="accomplishment-title">Minnesota's Only Labor-Endorsed Candidate for Senate District 46</div>
+                        <div class="accomplishment-text">Ron is the only labor-endorsed candidate in Senate District 46. Minnesota's labor unions have endorsed Ron because they know he shows up for workers. His record proves it: he fights for fair wages, paid leave, workplace safety, and policies that give workers a voice in the economy. Ron believes workers built Minnesota, and they deserve a senator who has their backs.</div>
+                        <span class="pillar-tag affordability">Affordability</span>
+                    </div>
+                    
+                    <div class="accomplishment">
+                        <div class="accomplishment-title">Ron's Vision for Workers</div>
+                        <div class="accomplishment-text">Ron will continue fighting for policies that ensure workers share in the prosperity they create. He believes in good jobs with fair pay, benefits, and the power to organize. Minnesota's economy works when workers thrive.</div>
+                        <span class="pillar-tag affordability">Affordability</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Policy 7: Healthcare Access & Affordability -->
+            <div class="policy-item">
+                <div class="policy-header">
+                    <div class="policy-title">Healthcare Access & Affordability</div>
+                    <div class="toggle-icon">▼</div>
+                </div>
+                <div class="policy-content">
+                    <div class="accomplishment">
+                        <div class="accomplishment-title">Medication Access in Jails - Healthcare for All</div>
+                        <div class="accomplishment-text">Ron championed legislation requiring jails to maintain medications that people were prescribed before booking. This ensures that people in custody continue receiving the medications they need for mental health, chronic disease, and other conditions. Healthcare doesn't stop at the jailhouse door, and Ron fights to ensure everyone has access to the medications they need.</div>
+                        <span class="pillar-tag safety">Safety</span>
+                    </div>
+                    
+                    <div class="accomplishment">
+                        <div class="accomplishment-title">Treatment Instead of Just Prison</div>
+                        <div class="accomplishment-text">Ron's landmark drug sentencing reform prioritizes treatment over incarceration for people struggling with addiction. By focusing prison sentences on drug kingpins while offering treatment and probation for those with addiction, Ron's law recognizes that healthcare and treatment work better than punishment alone.</div>
+                        <span class="pillar-tag safety">Safety</span>
+                    </div>
+                    
+                    <div class="accomplishment">
+                        <div class="accomplishment-title">Supporting Healthcare Workers</div>
+                        <div class="accomplishment-text">Ron fights for resources and support for frontline healthcare workers, ensuring they have fair compensation, safe working conditions, and the equipment they need to care for Minnesotans.</div>
+                        <span class="pillar-tag safety">Safety</span>
+                    </div>
+                    
+                    <div class="accomplishment">
+                        <div class="accomplishment-title">Ron's Healthcare Vision</div>
+                        <div class="accomplishment-text">Ron believes healthcare is a human right. He supports universal healthcare coverage that ensures all Minnesotans have access to the care they need, when they need it, without bankruptcy or medical debt. Everyone deserves quality healthcare, regardless of their income, employment status, or where they live.</div>
+                        <span class="pillar-tag safety">Safety</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Policy 8: Public Health & Worker Protection -->
+            <div class="policy-item">
+                <div class="policy-header">
+                    <div class="policy-title">Public Health & Worker Protection</div>
+                    <div class="toggle-icon">▼</div>
+                </div>
+                <div class="policy-content">
+                    <div class="accomplishment">
+                        <div class="accomplishment-title">Statewide Smoking Ban - Protecting Public Health</div>
+                        <div class="accomplishment-text">Ron championed Minnesota's statewide smoking ban, securing one of the landmark public health policies in state history. This legislation protects Minnesotans from secondhand smoke exposure and has reduced smoking-related diseases and healthcare costs across the state.</div>
+                        <span class="pillar-tag safety">Safety</span>
+                    </div>
+                    
+                    <div class="accomplishment">
+                        <div class="accomplishment-title">Healthcare Worker Support</div>
+                        <div class="accomplishment-text">Ron has advocated for resources and support for frontline healthcare workers, especially during the COVID-19 pandemic. He believes healthcare workers deserve proper compensation, safe working conditions, and the resources they need to provide quality care.</div>
+                        <span class="pillar-tag safety">Safety</span>
+                    </div>
+                    
+                    <div class="accomplishment">
+                        <div class="accomplishment-title">Protecting Children from Toxic Chemicals</div>
+                        <div class="accomplishment-text">Ron fought to ban toxic chemicals in children's products, protecting young Minnesotans from exposure to harmful substances. He supports legislation to protect consumers from toxic chemicals and advocates for environmental stewardship that protects our families' health.</div>
+                        <span class="pillar-tag safety">Safety</span>
+                    </div>
+                    
+                    <div class="accomplishment">
+                        <div class="accomplishment-title">Ron's Health & Wellness Vision</div>
+                        <div class="accomplishment-text">Ron will continue fighting for policies that protect public health-from reducing pollution and expanding clean energy to supporting healthcare worker compensation and ensuring consumers are protected from toxic chemicals and fraud.</div>
+                        <span class="pillar-tag safety">Safety</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Policy 9: Environment & Climate Action -->
+            <div class="policy-item">
+                <div class="policy-header">
+                    <div class="policy-title">Environment & Climate Action</div>
+                    <div class="toggle-icon">▼</div>
+                </div>
+                <div class="policy-content">
+                    <div class="accomplishment">
+                        <div class="accomplishment-title">100% Clean Electricity by 2040</div>
+                        <div class="accomplishment-text">Ron supported Minnesota's landmark clean electricity law, which commits the state to 100% carbon-free electricity by 2040. The law includes strong labor protections, workforce transition support, and environmental justice provisions to ensure the clean energy transition creates good jobs and benefits working families, not just wealthy corporations.</div>
+                        <span class="pillar-tag safety">Safety</span>
+                    </div>
+                    
+                    <div class="accomplishment">
+                        <div class="accomplishment-title">Protecting Clean Water and Data Center Accountability</div>
+                        <div class="accomplishment-text">Ron fought for stronger guardrails on data center development to protect Minnesota's clean water and ensure these energy-intensive facilities don't compromise our water resources or drive up electricity costs for working families. He believes technology development must include environmental accountability.</div>
+                        <span class="pillar-tag safety">Safety</span>
+                    </div>
+                    
+                    <div class="accomplishment">
+                        <div class="accomplishment-title">Defending Stem-Cell Research</div>
+                        <div class="accomplishment-text">Ron has been a strong advocate for scientific innovation in Minnesota, defending stem-cell research as a critical investment in medical advancement and job creation in the biotech industry. He believes Minnesota should lead in cutting-edge science.</div>
+                        <span class="pillar-tag affordability">Affordability</span>
+                    </div>
+                    
+                    <div class="accomplishment">
+                        <div class="accomplishment-title">Ron's Climate Future Vision</div>
+                        <div class="accomplishment-text">Ron will continue fighting for policies that reduce emissions, protect our air and water, and create green jobs. He believes addressing climate change is an economic opportunity that will strengthen Minnesota communities for generations.</div>
+                        <span class="pillar-tag safety">Safety</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Policy 10: Education & Student Success -->
+            <div class="policy-item">
+                <div class="policy-header">
+                    <div class="policy-title">Education & Student Success</div>
+                    <div class="toggle-icon">▼</div>
+                </div>
+                <div class="policy-content">
+                    <div class="accomplishment">
+                        <div class="accomplishment-title">Making College Affordable - Minnesota College Affordability Act</div>
+                        <div class="accomplishment-text">Ron introduced the Minnesota College Affordability Act, legislation that would guarantee tuition-free undergraduate education at the University of Minnesota and Minnesota State Colleges & Universities for families making less than $125,000 per year. The bill covers both two- and four-year degree programs, ensuring that cost is never a barrier to opportunity for Minnesota students.</div>
+                        <span class="pillar-tag affordability">Affordability</span>
+                    </div>
+                    
+                    <div class="accomplishment">
+                        <div class="accomplishment-title">Ending Unfunded Mandates on Public Schools</div>
+                        <div class="accomplishment-text">In the Minnesota House, Ron passed bipartisan legislation to end unfunded mandates on public schools-legislation that ensured our school districts received the resources they needed instead of being forced to cover state-mandated programs with local dollars. This meant teachers and students got the support they deserved.</div>
+                        <span class="pillar-tag affordability">Affordability</span>
+                    </div>
+                    
+                    <div class="accomplishment">
+                        <div class="accomplishment-title">Education Committee Experience</div>
+                        <div class="accomplishment-text">Ron has served on education policy and higher education finance committees, bringing legislative expertise to the ongoing fight for education funding and policy. He serves on the St. Louis Park Community Education Advisory Council, staying connected to K-12 schools and families in the district.</div>
+                        <span class="pillar-tag affordability">Affordability</span>
+                    </div>
+                    
+                    <div class="accomplishment">
+                        <div class="accomplishment-title">Ron's Education Vision</div>
+                        <div class="accomplishment-text">Ron believes every Minnesota student-from early childhood through higher education-deserves excellent schools, well-trained teachers, and the support they need to succeed. He will continue fighting for adequate school funding, affordable college, and policies that treat education as the investment in Minnesota's future it truly is.</div>
+                        <span class="pillar-tag affordability">Affordability</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Policy 11: Capitol & Courthouse Security -->
+            <div class="policy-item">
+                <div class="policy-header">
+                    <div class="policy-title">Capitol & Courthouse Security</div>
+                    <div class="toggle-icon">▼</div>
+                </div>
+                <div class="policy-content">
+                    <div class="accomplishment">
+                        <div class="accomplishment-title">Capitol and Courthouse Security - Protecting Democracy</div>
+                        <div class="accomplishment-text">Ron championed a comprehensive safety and security package that passed with bipartisan support. The package improves safety and security at the Capitol complex and in Minnesota's courts. It includes dedicated security funding for courthouses, a new protective services unit for state officials, and upgrades to weapons screening equipment and Capitol physical security. This legislation responds to threats against lawmakers and judges while protecting the public and preserving the ability of elected officials to do their jobs.</div>
+                        <span class="pillar-tag safety">Safety</span>
+                    </div>
+                    
+                    <div class="accomplishment">
+                        <div class="accomplishment-title">Ron's Commitment to Protecting Democracy</div>
+                        <div class="accomplishment-text">Ron will continue fighting to protect public officials, judges, and citizens from threats and violence. He believes that protecting our democratic institutions is essential to protecting our rights as Minnesotans.</div>
+                        <span class="pillar-tag safety">Safety</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Call to Action -->
+        <div class="cta-section">
+            <div class="cta-text">Join Ron in Fighting for Progressive Values & Real Results</div>
+            <div class="cta-buttons">
+                <button class="cta-button primary">Donate</button>
+                <button class="cta-button secondary">Volunteer</button>
+                <button class="cta-button secondary">Learn More</button>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const headers = document.querySelectorAll('.policy-header');
+            
+            headers.forEach(header => {
+                header.style.cursor = 'pointer';
+                
+                function handleToggle(e) {
+                    if (e.type === 'touchend') {
+                        e.preventDefault();
+                    }
+                    const policyItem = header.parentElement;
+                    policyItem.classList.toggle('active');
+                    return false;
+                }
+                
+                header.addEventListener('click', handleToggle, false);
+                header.addEventListener('touchend', handleToggle, false);
+            });
+        });
+    </script>
+</body>
+</html>
